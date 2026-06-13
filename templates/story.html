@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="text-center mb-4">
+    <h1>水井村故事</h1>
+    
+    <p style="line-height:1.8;">
+    水井村名稱源自當地豐富的地下水資源與歷史悠久的水井文化，
+    早期居民仰賴水井作為生活與農業灌溉的重要來源，
+    逐漸發展出獨特的聚落型態與生活方式。
+    隨著時代變遷，水井村從傳統農業逐步轉型，
+    發展出結合農業與養殖漁業的多元產業結構，
+    例如番茄種植、文蛤養殖與魚塭經營等，
+    形成具有地方特色的經濟模式。
+    近年來，在國立虎尾科技大學USR計畫的協助下，
+    導入智慧養殖與AIoT技術，
+    讓傳統產業與科技結合，促進地方創生與永續發展。
+    </p>
+    <p>點擊卡片閱讀完整故事</p>
+</div>
+
+<div class="container">
+
+<div class="row">
+
+{% for s in stories %}
+<div class="col-md-4" data-aos="fade-up">
+
+<div class="card story-card mb-4">
+
+<img src="{{ s.image.url }}" style="height:200px; object-fit:cover;">
+
+<div class="card-body">
+
+<h5>{{ s.title }}</h5>
+
+<p style="height:80px; overflow:hidden;">
+{{ s.description|truncatechars:80 }}
+</p>
+
+<!-- ⭐ 按鈕 -->
+<button class="btn btn-custom w-100" data-bs-toggle="modal" data-bs-target="#storyModal{{ s.id }}">
+閱讀更多
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<!-- ⭐ Modal（每個故事一個） -->
+<div class="modal fade" id="storyModal{{ s.id }}" tabindex="-1">
+
+<div class="modal-dialog modal-lg modal-dialog-centered">
+
+<div class="modal-content">
+
+<div class="modal-header">
+<h5 class="modal-title">{{ s.title }}</h5>
+<button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+
+<img src="{{ s.image.url }}" class="img-fluid mb-3">
+
+<p style="line-height:1.8;">
+{{ s.description }}
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,63 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="text-center mb-4">
+    <h1>活動資訊</h1>
+    <p>
+    本區域整理風雲客棧與水井村近期舉辦的各項活動，
+    包含文化體驗課程、農漁業導覽、USR成果展示及社區推廣活動等。
+    透過這些活動，不僅能讓參與者親身體驗在地生活，
+    也能深入了解水井村在農業、漁業與文化發展上的努力與轉型歷程。
+    同時，活動也結合教育與科技元素，例如智慧養殖展示、AI互動體驗與創意手作課程，
+    讓不同年齡層的參與者都能從中獲得知識與樂趣。
+    透過持續舉辦多元活動，風雲客棧逐步成為連結地方與外界的重要橋樑。
+    </p>
+</div>
+
+<div class="container">
+
+<div class="row">
+
+{% for e in events %}
+<div class="col-md-6" data-aos="fade-up">
+
+<div class="card event-card mb-4 shadow-sm">
+
+<!-- 圖片 -->
+<img src="{{ e.image.url }}" style="height:220px; object-fit:cover;">
+
+<div class="card-body">
+
+<!-- 標題 -->
+<h5>{{ e.title }}</h5>
+
+<!-- ⭐ 第一段：簡介 -->
+<p class="short-text">
+{{ e.description|truncatechars:60 }}
+</p>
+
+<hr>
+
+<!-- ⭐ 第二段：詳細（可換行） -->
+<div class="detail-text">
+{{ e.description|linebreaks }}
+</div>
+
+<!-- ⭐ 查看詳情按鈕（保留） -->
+<a href="/event/{{ e.id }}/" class="btn btn-custom w-100 mt-3">
+查看詳情
+</a>
+
+</div>
+
+</div>
+
+</div>
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

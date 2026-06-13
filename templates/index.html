@@ -1,0 +1,106 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- Hero Title -->
+<div class="text-center mb-4">
+    <h1 style="color:#6b5847; font-weight:bold;">風雲客棧數位平台</h1>
+    <p style="color:#8b7355;">三生共好 × 地方創生 × USR實踐</p>
+</div>
+
+<!-- 輪播 -->
+<div id="carouselExample" class="carousel slide mb-5" data-bs-ride="carousel">
+
+    <div class="carousel-inner rounded shadow">
+
+        {% for c in carousels %}
+        <div class="carousel-item {% if forloop.first %}active{% endif %}">
+            <img src="{{ c.image.url }}" class="d-block w-100" style="height:400px; object-fit:cover;">
+            <div class="carousel-caption bg-dark bg-opacity-50 rounded p-2">
+                <h3>{{ c.title }}</h3>
+                <p>{{ c.description }}</p>
+            </div>
+        </div>
+        {% endfor %}
+
+    </div>
+
+    <button class="carousel-control-prev" data-bs-target="#carouselExample" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon"></span>
+    </button>
+
+    <button class="carousel-control-next" data-bs-target="#carouselExample" data-bs-slide="next">
+        <span class="carousel-control-next-icon"></span>
+    </button>
+
+</div>
+
+<!-- 設計理念 -->
+<div class="container section-bg shadow-sm mb-5">
+
+<h2 class="text-center mb-3">設計理念</h2>
+
+<p style="line-height:1.8;">
+風雲客棧數位平台以「生產、生態、生活（三生共好）」為核心理念，
+整合水井村在地農漁產業、文化資源與科技應用成果，
+打造一個結合資訊科技與地方創生的數位入口網站。
+本平台不僅提供在地產品與活動資訊，
+也透過數位化方式呈現水井村的歷史脈絡與文化特色，
+讓更多人能夠深入了解這個具有豐富人文與產業價值的農漁村社區。
+同時，本平台也展示國立虎尾科技大學推動大學社會責任（USR）計畫的成果，
+透過智慧養殖、AIoT技術與數位行銷，
+協助在地居民提升產業競爭力，
+並促進青年返鄉與地方永續發展。
+</p>
+
+</div>
+
+<!-- 最新活動 -->
+<div class="container section-bg shadow-sm">
+
+<h2 class="text-center mb-4">最新活動</h2>
+
+<div class="row">
+
+{% for e in events %}
+<div class="col-md-4" data-aos="fade-up">
+
+<div class="card event-card mb-4 shadow-sm">
+
+<!-- 圖片 -->
+<img src="{{ e.image.url }}" style="height:200px; object-fit:cover;">
+
+<div class="card-body">
+
+<!-- 標題 -->
+<h5>{{ e.title }}</h5>
+
+<!-- ⭐ 第一段：簡介 -->
+<p class="short-text">
+{{ e.description|truncatechars:60 }}
+</p>
+
+<hr>
+
+<!-- ⭐ 第二段：詳細（可換行） -->
+<div class="detail-text">
+{{ e.description|linebreaks }}
+</div>
+
+<!-- ⭐ 按鈕（保留） -->
+<a href="/event/{{ e.id }}/" class="btn btn-custom w-100 mt-2">
+查看詳情
+</a>
+
+</div>
+
+</div>
+
+</div>
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

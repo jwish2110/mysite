@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="text-center mb-4">
+    <h1>搜尋結果</h1>
+    <p>關鍵字：{{ query }}</p>
+</div>
+
+<div class="container">
+
+<div class="row">
+
+{% for e in results %}
+<div class="col-md-6">
+
+<div class="card event-card mb-4 shadow-sm">
+
+<img src="{{ e.image.url }}" style="height:200px; object-fit:cover;">
+
+<div class="card-body">
+
+<h5>{{ e.title }}</h5>
+
+<p>{{ e.description|truncatechars:80 }}</p>
+
+<a href="/event/{{ e.id }}/" class="btn btn-custom w-100">
+查看詳情
+</a>
+
+</div>
+
+</div>
+
+</div>
+{% empty %}
+<p class="text-center">沒有找到相關活動 😢</p>
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

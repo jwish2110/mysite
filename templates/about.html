@@ -1,0 +1,87 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<!-- 標題 -->
+<div class="text-center mb-4">
+    <h1>關於風雲客棧</h1>
+    <p>USR × 三生共好</p>
+</div>
+
+<!-- 介紹 -->
+<div class="container section-bg mb-5" data-aos="fade-up">
+<p style="line-height:1.8;">
+風雲客棧位於雲林縣水井村，是結合地方文化、農漁產業與創新科技的特色據點，
+同時也是國立虎尾科技大學推動大學社會責任（USR）計畫的重要場域之一。
+透過跨領域合作，師生團隊深入地方，協助社區進行產業升級與文化保存，
+並導入智慧科技應用，讓傳統農漁村創造新的發展契機。
+</p>
+</div>
+
+<!-- ⭐ 三生 -->
+<div class="container mb-5">
+
+<h2 class="text-center mb-4">三生共好相關</h2>
+
+<div class="row">
+
+{% for s in services %}
+<div class="col-md-4" data-aos="zoom-in">
+
+<div class="card service-card mb-4">
+
+<img src="{{ s.image.url }}" style="height:200px; object-fit:cover;">
+
+<div class="card-body text-center">
+<h5>{{ s.title }}</h5>
+<p>{{ s.description|truncatechars:60 }}</p>
+<span class="badge bg-secondary">{{ s.category }}</span>
+</div>
+
+</div>
+
+</div>
+{% endfor %}
+
+</div>
+
+</div>
+
+<!-- ⭐ USR區塊（新） -->
+<div class="container section-bg shadow-sm" data-aos="fade-up">
+
+<h2 class="text-center mb-4">虎科USR相關成果</h2>
+
+<div class="row">
+
+{% for u in usrs %}
+<div class="col-md-4" data-aos="fade-up">
+
+<div class="card usr-card mb-4">
+
+<img src="{{ u.image.url }}" style="height:180px; object-fit:cover;">
+
+<div class="card-body">
+
+<h5>{{ u.title }}</h5>
+
+<p style="height:70px; overflow:hidden;">
+{{ u.description|truncatechars:70 }}
+</p>
+
+<a href="{{ u.link }}" target="_blank" class="btn btn-outline-dark w-100">
+了解更多
+</a>
+
+</div>
+
+</div>
+
+</div>
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endblock %}

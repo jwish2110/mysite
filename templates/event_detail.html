@@ -1,0 +1,35 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container">
+
+<div class="card shadow-sm" data-aos="fade-up">
+
+<!-- 圖片 -->
+<img src="{{ event.image.url }}" style="height:300px; object-fit:cover;">
+
+<div class="card-body">
+
+<!-- 標題 -->
+<h2>{{ event.title }}</h2>
+
+<p class="text-muted">日期：{{ event.date }}</p>
+
+<hr>
+
+<!-- 內容 -->
+<p style="line-height:1.8;">
+{{ event.description|linebreaks }}
+</p>
+
+<!-- 返回 -->
+<a href="/events/" class="btn btn-custom mt-3">← 返回活動列表</a>
+
+</div>
+
+</div>
+
+</div>
+
+{% endblock %}

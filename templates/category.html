@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>{{ category_name }}服務</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+  <div class="container">
+    <a class="navbar-brand" href="{% url 'index' %}">水井村三生共好平台</a>
+    <ul class="navbar-nav">
+      <li class="nav-item"><a class="nav-link" href="{% url 'production' %}">生產</a></li>
+      <li class="nav-item"><a class="nav-link" href="{% url 'ecology' %}">生態</a></li>
+      <li class="nav-item"><a class="nav-link" href="{% url 'life' %}">生活</a></li>
+    </ul>
+  </div>
+</nav>
+
+<div class="container mt-4">
+    <h2>{{ category_name }}服務項目</h2>
+    <p>以下展示水井村在「{{ category_name }}」方面的主要服務與特色：</p>
+
+    <div class="row mt-3">
+        {% for s in services %}
+        <div class="col-md-4">
+            <div class="card mb-3">
+                <img src="{{ s.image.url }}" class="card-img-top">
+                <div class="card-body">
+                    <h5 class="card-title">{{ s.title }}</h5>
+                    <p class="card-text">{{ s.description }}</p>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

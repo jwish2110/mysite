@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>風雲客棧</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+body {
+    background-color: #f5f1ea;
+    color: #5a4a3f;
+    font-family: "Noto Sans TC", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+
+.navbar {
+    background-color: #8b7355 !important;
+}
+
+.navbar-brand {
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.nav-link {
+    color: #f5f1ea !important;
+    transition: 0.3s;
+}
+
+.nav-link:hover {
+    color: #e8dfd3 !important;
+}
+
+.navbar input {
+    border-radius: 20px;
+    width: 180px;
+}
+
+.navbar button {
+    border-radius: 20px;
+}
+
+.section-bg {
+    background-color: #e8dfd3;
+    padding: 40px;
+    border-radius: 15px;
+}
+
+.card {
+    border: none;
+    border-radius: 15px;
+    overflow: hidden;
+    transition: 0.3s;
+}
+
+.event-card:hover,
+.service-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+}
+
+.story-card:hover,
+.usr-card:hover {
+    transform: scale(1.05);
+}
+
+.usr-card {
+    border-radius: 10px;
+    background-color: #f9f6f1;
+    border: 1px solid #ddd;
+    transition: 0.3s;
+}
+
+.usr-card:hover {
+    background-color: #efe7dc;
+}
+
+.usr-card .btn,
+.modal-content {
+    border-radius: 8px;
+}
+
+.modal-body {
+    max-height: 70vh;
+    overflow-y: auto;
+}
+
+h1,
+h2 {
+    font-weight: bold;
+    color: #6b5847;
+}
+
+.btn-custom {
+    background-color: #a68a64;
+    color: white;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn-custom:hover {
+    background-color: #8b7355;
+    color: white;
+    transform: scale(1.03);
+}
+
+.footer {
+    margin-top: 50px;
+    padding: 20px;
+    text-align: center;
+    background-color: #8b7355;
+    color: white;
+}
+
+input,
+textarea {
+    border-radius: 10px !important;
+    border: 1px solid #ccc;
+}
+
+label {
+    font-weight: bold;
+    margin-bottom: 5px;
+}
+
+.short-text {
+    font-size: 0.95rem;
+    color: #8b7355;
+}
+
+.detail-text {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #5a4a3f;
+    max-height: 100px;
+    overflow-y: auto;
+}
+
+hr {
+    border-top: 1px dashed #bbb;
+    margin: 10px 0;
+}
+
+.chatbot-widget {
+    position: fixed;
+    right: 24px;
+    bottom: 24px;
+    z-index: 2000;
+    font-family: "Noto Sans TC", system-ui, sans-serif;
+}
+
+.chatbot-toggle {
+    width: 60px;
+    height: 60px;
+    border: 0;
+    border-radius: 50%;
+    background: #7d6145;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    box-shadow: 0 10px 24px rgba(70, 50, 35, 0.32);
+    cursor: pointer;
+}
+
+.chatbot-toggle:hover {
+    background: #6b5038;
+    transform: translateY(-2px);
+}
+
+.chatbot-panel {
+    display: none;
+    width: min(380px, calc(100vw - 32px));
+    height: 520px;
+    min-width: 300px;
+    min-height: 360px;
+    max-width: calc(100vw - 32px);
+    max-height: calc(100vh - 104px);
+    margin-bottom: 12px;
+    background: #fffdf9;
+    border: 1px solid #d6c8b9;
+    border-radius: 12px;
+    box-shadow: 0 16px 36px rgba(68, 48, 32, 0.28);
+    overflow: hidden;
+    resize: both;
+}
+
+.chatbot-panel.open {
+    display: flex;
+    flex-direction: column;
+}
+
+.chatbot-panel.expanded {
+    width: min(720px, calc(100vw - 32px));
+    height: min(720px, calc(100vh - 104px));
+}
+
+.chatbot-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    background: #7d6145;
+    color: white;
+    padding: 12px 14px;
+}
+
+.chatbot-title {
+    min-width: 0;
+}
+
+.chatbot-title strong {
+    display: block;
+    line-height: 1.2;
+}
+
+.chatbot-title small {
+    display: block;
+    color: #f1e6d8;
+    font-size: 0.78rem;
+    margin-top: 2px;
+}
+
+.chatbot-actions {
+    display: flex;
+    gap: 6px;
+    flex-shrink: 0;
+}
+
+.chatbot-icon-btn {
+    width: 30px;
+    height: 30px;
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    border-radius: 7px;
+    background: rgba(255, 255, 255, 0.14);
+    color: white;
+    line-height: 1;
+    cursor: pointer;
+}
+
+.chatbot-icon-btn:hover {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.chatbot-log {
+    flex: 1;
+    padding: 14px;
+    overflow-y: auto;
+    background: #f9f4ec;
+}
+
+.chatbot-msg {
+    margin-bottom: 10px;
+    line-height: 1.55;
+}
+
+.chatbot-msg span {
+    display: inline-block;
+    max-width: 86%;
+    padding: 9px 11px;
+    border-radius: 12px;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.chatbot-msg.user {
+    text-align: right;
+}
+
+.chatbot-msg.user span {
+    background: #7d6145;
+    color: white;
+    border-bottom-right-radius: 4px;
+}
+
+.chatbot-msg.bot span {
+    background: #eadfce;
+    color: #4c3b2d;
+    border-bottom-left-radius: 4px;
+}
+
+.chatbot-msg.status span {
+    background: transparent;
+    color: #856f5a;
+    font-size: 0.85rem;
+    padding: 0;
+}
+
+.chatbot-suggestions {
+    display: flex;
+    gap: 6px;
+    padding: 10px 10px 0;
+    background: #fffdf9;
+    overflow-x: auto;
+}
+
+.chatbot-chip {
+    flex: 0 0 auto;
+    border: 1px solid #d6c8b9;
+    border-radius: 999px;
+    background: #fff;
+    color: #6b5847;
+    padding: 6px 10px;
+    font-size: 0.84rem;
+    cursor: pointer;
+}
+
+.chatbot-chip:hover {
+    background: #f0e7db;
+}
+
+.chatbot-form {
+    display: flex;
+    gap: 8px;
+    padding: 10px;
+    border-top: 1px solid #e2d7ca;
+    background: #fffdf9;
+}
+
+.chatbot-form input {
+    flex: 1;
+    min-width: 0;
+}
+
+.chatbot-form button {
+    flex-shrink: 0;
+}
+
+@media (max-width: 576px) {
+    .chatbot-widget {
+        right: 12px;
+        bottom: 12px;
+    }
+
+    .chatbot-panel,
+    .chatbot-panel.expanded {
+        width: calc(100vw - 24px);
+        height: min(560px, calc(100vh - 92px));
+        min-width: 0;
+    }
+}
+</style>
+</head>
+
+<body>
+<nav class="navbar navbar-expand-lg navbar-dark">
+<div class="container">
+<a class="navbar-brand" href="/">風雲客棧</a>
+
+<button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="切換選單">
+    <span class="navbar-toggler-icon"></span>
+</button>
+
+<div class="collapse navbar-collapse" id="mainNav">
+    <ul class="navbar-nav ms-auto">
+        <li class="nav-item"><a class="nav-link" href="/">首頁</a></li>
+        <li class="nav-item"><a class="nav-link" href="/about/">關於</a></li>
+        <li class="nav-item"><a class="nav-link" href="/events/">活動</a></li>
+        <li class="nav-item"><a class="nav-link" href="/story/">故事</a></li>
+        <li class="nav-item"><a class="nav-link" href="/contact/">聯絡</a></li>
+        <li class="nav-item"><a class="nav-link" href="/ar/">AR</a></li>
+    </ul>
+
+    <form class="d-flex ms-lg-3 mt-3 mt-lg-0" method="GET" action="/search/">
+        <input class="form-control me-2" type="search" name="q" placeholder="搜尋活動..." required>
+        <button class="btn btn-light" type="submit">搜尋</button>
+    </form>
+</div>
+</div>
+</nav>
+
+<div class="container mt-4">
+{% block content %}
+{% endblock %}
+</div>
+
+<div class="footer">
+<p>© 2026 風雲客棧 | USR 地方創生示範網站</p>
+</div>
+
+<div class="chatbot-widget" aria-live="polite">
+    <div class="chatbot-panel" id="chatbotPanel">
+        <div class="chatbot-header">
+            <div class="chatbot-title">
+                <strong>網站助理</strong>
+                <small>可查池塘、水質與站台資料</small>
+            </div>
+            <div class="chatbot-actions">
+                <button class="chatbot-icon-btn" id="chatbotClear" type="button" title="清除對話">清</button>
+                <button class="chatbot-icon-btn" id="chatbotExpand" type="button" title="放大或縮小">□</button>
+                <button class="chatbot-icon-btn" id="chatbotClose" type="button" title="關閉">x</button>
+            </div>
+        </div>
+        <div class="chatbot-log" id="chatbotLog">
+            <div class="chatbot-msg bot"><span>您好，可以問我「我有幾個池塘？」或「現在站台水質怎樣？」</span></div>
+        </div>
+        <div class="chatbot-suggestions" id="chatbotSuggestions">
+            <button class="chatbot-chip" type="button">我有幾個池塘？</button>
+            <button class="chatbot-chip" type="button">1 號池最近溶氧?</button>
+            <button class="chatbot-chip" type="button">有沒有需要注意的池塘?</button>
+            <button class="chatbot-chip" type="button">現在站台水質怎樣?</button>
+        </div>
+        <form class="chatbot-form" id="chatbotForm">
+            <input class="form-control" id="chatbotInput" type="text" placeholder="輸入問題..." autocomplete="off">
+            <button class="btn btn-custom" id="chatbotSend" type="submit">送出</button>
+        </form>
+    </div>
+    <button class="chatbot-toggle" id="chatbotToggle" type="button" aria-label="開啟聊天">助理</button>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+if (window.AOS) {
+    AOS.init({
+        duration: 1000,
+        once: true
+    });
+}
+
+const chatbotPanel = document.getElementById("chatbotPanel");
+const chatbotToggle = document.getElementById("chatbotToggle");
+const chatbotForm = document.getElementById("chatbotForm");
+const chatbotInput = document.getElementById("chatbotInput");
+const chatbotLog = document.getElementById("chatbotLog");
+const chatbotSend = document.getElementById("chatbotSend");
+const chatbotClose = document.getElementById("chatbotClose");
+const chatbotExpand = document.getElementById("chatbotExpand");
+const chatbotClear = document.getElementById("chatbotClear");
+const chatbotSuggestions = document.getElementById("chatbotSuggestions");
+
+function addChatbotMessage(kind, text) {
+    const row = document.createElement("div");
+    row.className = `chatbot-msg ${kind}`;
+    const bubble = document.createElement("span");
+    bubble.textContent = text;
+    row.appendChild(bubble);
+    chatbotLog.appendChild(row);
+    chatbotLog.scrollTop = chatbotLog.scrollHeight;
+    return row;
+}
+
+function openChatbot() {
+    chatbotPanel.classList.add("open");
+    chatbotInput.focus();
+}
+
+function closeChatbot() {
+    chatbotPanel.classList.remove("open");
+}
+
+async function sendChatbotMessage(message) {
+    const text = message.trim();
+    if (!text) {
+        return;
+    }
+
+    addChatbotMessage("user", text);
+    chatbotInput.value = "";
+    chatbotSend.disabled = true;
+    const statusRow = addChatbotMessage("status", "助理正在查詢...");
+
+    try {
+        const response = await fetch("/chat/api/chat/", {
+            method: "POST",
+            headers: {"Content-Type": "application/json"},
+            body: JSON.stringify({message: text})
+        });
+        const data = await response.json();
+        if (!response.ok) {
+            throw new Error(data.error || "伺服器回應錯誤");
+        }
+        statusRow.remove();
+        addChatbotMessage("bot", data.reply || "沒有回應內容。");
+    } catch (error) {
+        statusRow.remove();
+        addChatbotMessage("bot", `發送失敗：${error.message}`);
+    } finally {
+        chatbotSend.disabled = false;
+        chatbotInput.focus();
+    }
+}
+
+chatbotToggle.addEventListener("click", function () {
+    if (chatbotPanel.classList.contains("open")) {
+        closeChatbot();
+    } else {
+        openChatbot();
+    }
+});
+
+chatbotClose.addEventListener("click", closeChatbot);
+
+chatbotExpand.addEventListener("click", function () {
+    chatbotPanel.classList.toggle("expanded");
+});
+
+chatbotClear.addEventListener("click", async function () {
+    chatbotLog.innerHTML = "";
+    addChatbotMessage("bot", "對話已清除。請輸入新的問題。");
+    try {
+        await fetch("/chat/api/chat/clear/", {method: "POST"});
+    } catch (error) {
+        console.warn("Failed to clear chat session", error);
+    }
+});
+
+chatbotSuggestions.addEventListener("click", function (event) {
+    const chip = event.target.closest(".chatbot-chip");
+    if (!chip) {
+        return;
+    }
+    openChatbot();
+    sendChatbotMessage(chip.textContent);
+});
+
+chatbotForm.addEventListener("submit", function (event) {
+    event.preventDefault();
+    sendChatbotMessage(chatbotInput.value);
+});
+</script>
+
+</body>
+</html>

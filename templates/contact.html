@@ -1,0 +1,83 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="text-center mb-4">
+    <h1>聯絡我們</h1>
+    <p>歡迎與我們交流與合作</p>
+</div>
+
+<!-- 說明 -->
+<div class="container section-bg mb-4" data-aos="fade-up">
+
+<p style="line-height:1.8;">
+若您對風雲客棧數位平台或水井村相關活動有興趣，
+歡迎與我們聯繫。
+我們誠摯邀請您親自走訪水井村，
+體驗在地農漁生活與文化魅力，
+並一同見證科技與地方創生的成果。
+</p>
+
+<p>Email: test@gmail.com</p>
+<p>電話: (05) 1234-5678</p>
+<p>地址：653雲林縣口湖鄉水井路64號</p>
+
+
+</div>
+
+<!-- 按鈕 -->
+<div class="text-center mb-4">
+<button class="btn btn-custom" onclick="toggleForm()">填寫聯絡表單</button>
+</div>
+
+<!-- 表單 -->
+<div id="contactForm" class="container section-bg" style="display:none;" data-aos="fade-up">
+
+{% if success %}
+<div class="alert alert-success text-center">
+    已成功送出！我們會盡快與您聯繫 🙌
+</div>
+{% endif %}
+
+<form method="POST">
+{% csrf_token %}
+
+<div class="mb-3">
+<label>姓名</label>
+<input type="text" name="name" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>單位 / 學校</label>
+<input type="text" name="organization" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Email</label>
+<input type="email" name="email" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>感興趣 / 想諮詢內容</label>
+<textarea name="message" class="form-control" rows="4" required></textarea>
+</div>
+
+<button type="submit" class="btn btn-custom w-100">送出</button>
+
+</form>
+
+</div>
+
+<!-- JS -->
+<script>
+function toggleForm() {
+    var form = document.getElementById("contactForm");
+    if (form.style.display === "none") {
+        form.style.display = "block";
+    } else {
+        form.style.display = "none";
+    }
+}
+</script>
+
+{% endblock %}
